@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Panificados</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Librería de gráficos Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>📊 Sistema de Gestión - Panificados</h1>
+
+  <!-- ======================================================
+       FORMULARIO DE PRODUCTOS
+       ====================================================== -->
+  <section id="formulario">
+    <h2>➕ Crear / Editar Producto</h2>
+    <form id="productoForm">
+      <!-- ID oculto para saber si es creación o edición -->
+      <input type="hidden" id="productoId">
+
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="precio_costo">Precio Costo:</label>
+      <input type="number" id="precio_costo" step="0.01" required>
+
+      <label for="precio_venta">Precio Venta:</label>
+      <input type="number" id="precio_venta" step="0.01" required>
+
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" required>
+
+      <!-- Categoría seleccionable desde BD -->
+      <label for="categoria">Categoría:</label>
+      <select id="categoria"></select>
+
+      <!-- Input oculto para nuevas categorías -->
+      <input type="text" id="categoriaNueva" class="oculto" placeholder="Nueva categoría">
+
+      <button type="submit">💾 Guardar</button>
+    </form>
+  </section>
+
+  <!-- ======================================================
+       BOTONES DE ACCIONES
+       ====================================================== -->
+  <section id="acciones">
+    <h2>⚙️ Acciones</h2>
+    <button id="btnVerProductos">👁️ Ver productos</button>
+    <button id="btnMostrarPrecios">💲 Mostrar precios</button>
+    <button id="btnPromedios">📈 Calcular promedios</button>
+    <button id="btnComparativas">📊 Ver comparativas</button>
+    <button id="btnTotales">👁️ Mostrar totales</button>
+    <button id="btnExportar">📂 Exportar datos</button>
+  </section>
+
+  <!-- ======================================================
+       LISTA DE PRODUCTOS
+       ====================================================== -->
+  <section id="productos">
+    <h2>📋 Lista de Productos</h2>
+    <div id="listaProductos" class="oculto"></div>
+  </section>
+
+  <!-- ======================================================
+       ESTADÍSTICAS: Promedios
+       ====================================================== -->
+  <section id="estadisticas">
+    <div id="estadisticasPromedios" class="oculto"></div>
+  </section>
+
+  <!-- ======================================================
+       ESTADÍSTICAS: Comparativas
+       ====================================================== -->
+  <section id="graficos">
+    <div id="comparativas" class="oculto"></div>
+  </section>
+
+  <!-- Script principal -->
+  <script src="app.js"></script>
+</body>
+</html>

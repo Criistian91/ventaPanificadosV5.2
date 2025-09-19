@@ -1,0 +1,141 @@
+# from flask import Flask, jsonify, request, send_from_directory
+# from flask_cors import CORS  # Permitir peticiones desde el frontend
+# from db import get_connection
+# import os
+
+# # ==========================================================
+# # API DE VENTA DE PANIFICADOS
+# # ==========================================================
+# # Funcionalidades:
+# # - API REST con Flask
+# # - CRUD de productos (ABM)
+# # - Soporte para costo, venta, cantidad y categoría
+# # - Conexión a MySQL
+# # ==========================================================
+
+# app = Flask(__name__)
+# CORS(app)  # Habilitamos CORS para todas las rutas
+
+# # ==========================================================
+# # ENDPOINT DE PRUEBA
+# # ==========================================================
+# @app.route("/ping")
+# def ping():
+#     return jsonify({"mensaje": "API de Panificados funcionando 🚀"})
+
+
+# # ==========================================================
+# # OBTENER TODOS LOS PRODUCTOS
+# # ==========================================================
+# @app.route("/productos", methods=["GET"])
+# def get_productos():
+#     conn = get_connection()
+#     cursor = conn.cursor(dictionary=True)
+#     cursor.execute("SELECT * FROM productos")
+#     productos = cursor.fetchall()
+#     cursor.close()
+#     conn.close()
+#     return jsonify(productos)
+
+
+# # ==========================================================
+# # AGREGAR PRODUCTO
+# # ==========================================================
+# @app.route("/productos", methods=["POST"])
+# def add_producto():
+#     data = request.get_json()
+#     conn = get_connection()
+#     cursor = conn.cursor()
+
+#     cursor.execute(
+#         """
+#         INSERT INTO productos (nombre, precio_costo, precio_venta, cantidad, categoria)
+#         VALUES (%s, %s, %s, %s, %s)
+#         """,
+#         (
+#             data["nombre"],
+#             data["precio_costo"],
+#             data["precio_venta"],
+#             data["cantidad"],
+#             data.get("categoria")
+#         )
+#     )
+
+#     conn.commit()
+#     cursor.close()
+#     conn.close()
+#     return jsonify({"mensaje": "Producto agregado"}), 201
+
+
+# # ==========================================================
+# # ACTUALIZAR PRODUCTO
+# # ==========================================================
+# @app.route("/productos/<int:producto_id>", methods=["PUT"])
+# def update_producto(producto_id):
+#     data = request.get_json()
+#     conn = get_connection()
+#     cursor = conn.cursor()
+
+#     cursor.execute(
+#         """
+#         UPDATE productos
+#         SET nombre=%s, precio_costo=%s, precio_venta=%s, cantidad=%s, categoria=%s
+#         WHERE id=%s
+#         """,
+#         (
+#             data["nombre"],
+#             data["precio_costo"],
+#             data["precio_venta"],
+#             data["cantidad"],
+#             data.get("categoria"),
+#             producto_id
+#         )
+#     )
+
+#     conn.commit()
+#     cursor.close()
+#     conn.close()
+#     return jsonify({"mensaje": "Producto actualizado"})
+
+
+# # ==========================================================
+# # ELIMINAR PRODUCTO
+# # ==========================================================
+# @app.route("/productos/<int:producto_id>", methods=["DELETE"])
+# def delete_producto(producto_id):
+#     conn = get_connection()
+#     cursor = conn.cursor()
+#     cursor.execute("DELETE FROM productos WHERE id=%s", (producto_id,))
+#     conn.commit()
+#     cursor.close()
+#     conn.close()
+#     return jsonify({"mensaje": "Producto eliminado"})
+
+
+# # ==========================================================
+# # SERVIR EL FRONTEND (opcional, si quieres servir HTML desde Flask)
+# # ==========================================================
+# @app.route("/<path:filename>")
+# def frontend(filename):
+#     return send_from_directory(os.path.join(os.getcwd(), "../frontend"), filename)
+
+# @app.route("/")
+# def root():
+#     return send_from_directory(os.path.join(os.getcwd(), "../frontend"), "index.html")
+
+
+# # ==========================================================
+# # EJECUCIÓN
+# # ==========================================================
+# if __name__ == "__main__":
+#     app.run(debug=True, port=5000)
+# # ==========================================================
+
+
+
+
+
+
+
+
+

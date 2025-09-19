@@ -1,0 +1,39 @@
+# Entorno virtual
+venv/
+ENV/
+.env
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de logs
+*.log
+
+# Configuración de VSCode
+.vscode/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de base de datos temporales o locales
+*.db
+*.sqlite3
+
+# Archivos de cache de Node/Frontend
+node_modules/
+dist/
+build/
+
+# Archivos de cobertura de pruebas
+htmlcov/
+.coverage
+.tox/
+.pytest_cache/
+
+# Archivos generados
+*.bak
+*.tmp

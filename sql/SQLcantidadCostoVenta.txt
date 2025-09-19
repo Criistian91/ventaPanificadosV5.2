@@ -1,0 +1,32 @@
+USE panificados;
+
+-- Renombramos precio a precio_costo
+ALTER TABLE productos CHANGE COLUMN precio precio_costo DECIMAL(10,2) NOT NULL;
+
+-- Agregamos precio de venta y cantidad (stock)
+ALTER TABLE productos 
+  ADD COLUMN precio_venta DECIMAL(10,2) NOT NULL AFTER precio_costo,
+  ADD COLUMN cantidad INT NOT NULL DEFAULT 0 AFTER precio_venta;
+
+-- Datos iniciales con costo, venta y stock
+TRUNCATE TABLE productos;
+
+INSERT INTO productos (nombre, precio_costo, precio_venta, cantidad, categoria) VALUES
+('Pan casero simple', 2000.00, 3500.00, 30, 'Pan'),
+('Pan casero con chicharrón', 2200.00, 3800.00, 25, 'Pan'),
+('Pan casero con salame', 2500.00, 4200.00, 15, 'Pan'),
+('Pan integral', 2100.00, 3600.00, 20, 'Pan'),
+
+('Factura surtida', 2000.00, 3500.00, 40, 'Dulce'),
+('Trenza dulce', 2300.00, 4000.00, 12, 'Dulce'),
+('Budín marmolado', 2200.00, 3800.00, 10, 'Dulce'),
+('Alfajores de maicena (6 unid)', 1800.00, 3200.00, 25, 'Dulce'),
+('Pastafrola membrillo', 2600.00, 4500.00, 8, 'Dulce'),
+
+('Pizza mozzarella', 3000.00, 5000.00, 15, 'Pizza'),
+('Pizza fugazzeta', 3200.00, 5200.00, 10, 'Pizza'),
+('Pizetas (6 unid)', 1800.00, 3000.00, 20, 'Pizza'),
+
+('Bizcochos salados', 1500.00, 2800.00, 50, 'Salado'),
+('Pan de campo', 2500.00, 4200.00, 18, 'Pan'),
+('Pan integral con semillas', 2300.00, 3900.00, 14, 'Pan');

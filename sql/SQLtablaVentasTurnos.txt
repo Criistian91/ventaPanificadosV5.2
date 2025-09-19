@@ -1,0 +1,38 @@
+-- Tabla productos (ya la tenés)
+CREATE TABLE IF NOT EXISTS productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio_costo DECIMAL(10,2) NOT NULL,
+    precio_venta DECIMAL(10,2) NOT NULL,
+    cantidad INT NOT NULL,
+    categoria VARCHAR(50)
+);
+
+-- Tabla turnos configurables
+CREATE TABLE IF NOT EXISTS turnos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre ENUM('mañana','tarde') NOT NULL,
+    hora_inicio TIME NOT NULL,
+    hora_fin TIME NOT NULL
+);
+
+-- Insertar por defecto
+INSERT INTO turnos (nombre, hora_inicio, hora_fin) VALUES
+('mañana', '06:00:00', '13:59:59'),
+('tarde', '14:00:00', '21:59:59');
+
+-- Tabla ventas/devoluciones
+CREATE TABLE IF NOT EXISTS ventas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    producto_id INT NOT NULL,
+    cantidad INT NOT NULL,
+    turno ENUM('mañana','tarde','fuera de horario') NOT NULL,
+    fecha DATE NOT NULL,
+    hora TIME NOT NULL,
+    precio_costo DECIMAL(10,2) NOT NULL,
+    precio_venta DECIMAL(10,2) NOT NULL,
+    tipo ENUM('venta','devolucion') NOT NULL DEFAULT 'venta',
+    FOREIGN KEY (producto_id) REFERENCES productos(id)
+);
+
+

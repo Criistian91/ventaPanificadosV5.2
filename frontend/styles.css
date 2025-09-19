@@ -1,0 +1,195 @@
+/* ==========================================================
+   ESTILOS GENERALES
+   ========================================================== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+header {
+  background-color: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+h1, h2, h3 {
+  margin: 0.5rem 0;
+}
+
+/* Botones generales */
+button {
+  background-color: #3498db;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  margin: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+/* Botón de eliminar en rojo */
+button:nth-child(2) {
+  background-color: #e74c3c;
+}
+button:nth-child(2):hover {
+  background-color: #c0392b;
+}
+
+/* ==========================================================
+   SECCIONES
+   ========================================================== */
+main {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+section {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Ocultar elementos */
+.oculto {
+  display: none;
+}
+
+/* ==========================================================
+   LISTA DE PRODUCTOS
+   ========================================================== */
+#listaProductos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.producto {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+  background-color: #fafafa;
+  transition: transform 0.2s;
+}
+
+.producto:hover {
+  transform: scale(1.02);
+}
+
+.producto h3 {
+  margin-bottom: 5px;
+  font-size: 18px;
+}
+
+.producto p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.acciones {
+  margin-top: 10px;
+}
+
+/* ==========================================================
+   FORMULARIOS
+   ========================================================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+label {
+  font-weight: bold;
+}
+
+/* ==========================================================
+   TABLAS
+   ========================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background-color: #f4f4f4;
+}
+
+/* ==========================================================
+   MODAL EXPORTACIÓN
+   ========================================================== */
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-contenido {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 6px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.modal-contenido button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* ==========================================================
+   SECCIÓN TOTALES
+   ========================================================== */
+#totales p {
+  font-size: 16px;
+  margin: 6px 0;
+}
+
+#totales strong {
+  color: #2c3e50;
+}
+
+/* ==========================================================
+   SECCIÓN CONFIGURACIÓN DE TURNOS
+   ========================================================== */
+#configTurnos {
+  background: #ecf0f1;
+}
+
+#configTurnos form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

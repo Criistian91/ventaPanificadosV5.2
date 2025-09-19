@@ -1,0 +1,17 @@
+-- Crear tabla turnos si no existe
+CREATE TABLE IF NOT EXISTS turnos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    hora_inicio TIME NOT NULL,
+    hora_fin TIME NOT NULL
+);
+
+-- Limpiar registros anteriores
+DELETE FROM turnos;
+
+-- Insertar turnos básicos
+INSERT INTO turnos (nombre, hora_inicio, hora_fin) VALUES
+('Mañana', '06:00:00', '13:59:59'),
+('Tarde',  '14:00:00', '19:59:59'),
+('Noche',  '20:00:00', '23:59:59'),
+('Fuera de horario', '00:00:00', '05:59:59');

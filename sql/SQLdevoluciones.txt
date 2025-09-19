@@ -1,0 +1,13 @@
+-- Agregar campo created_at a ventas
+ALTER TABLE ventas
+ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+-- Crear tabla devoluciones si no existe
+CREATE TABLE IF NOT EXISTS devoluciones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    producto_id INT NOT NULL,
+    cantidad INT NOT NULL,
+    turno VARCHAR(50),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (producto_id) REFERENCES productos(id)
+);
